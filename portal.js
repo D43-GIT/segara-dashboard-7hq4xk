@@ -7,6 +7,8 @@
   function show(i) {
     cur = (i + items.length) % items.length; var n = items[cur], src = n.getAttribute('data-src'), kind = n.getAttribute('data-lb');
     title.textContent = n.getAttribute('data-title') || '';
+    var d = document.getElementById('lbd'), full = n.getAttribute('data-full');
+    if (d) { d.hidden = !full; if (full) { d.href = full; d.setAttribute('download', decodeURIComponent(full.split('/').pop())); } }
     stage.innerHTML = '';
     var el;
     if (kind === 'video') { el = document.createElement('video'); el.controls = true; el.autoplay = true; el.playsInline = true; el.src = src; }

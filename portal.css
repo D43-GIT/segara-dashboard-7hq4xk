@@ -144,3 +144,31 @@ details.fold .steps{margin:0 0 24px}
 .shead>div:first-child{flex:1 1 560px}
 .shead .fio-cta{align-self:flex-end}
 @media(max-width:560px){.k-sec{padding-top:40px}.k-sec.tight{padding-top:20px}.grp{margin-top:22px}.packlist li{padding:14px 16px}.legend{display:none}footer{padding:56px 0 36px}}
+
+/* delivery layout, 10 Dec */
+.filmwrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:900px){.filmwrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.film{display:grid;grid-template-columns:1fr;gap:20px;align-items:center}
+@media(min-width:620px){.film{grid-template-columns:minmax(0,330px) 1fr}}
+.player video{display:block;width:100%;max-width:360px;margin:0 auto;aspect-ratio:9/16;object-fit:cover;border-radius:24px;background:#241c14;box-shadow:0 30px 60px -34px rgba(60,40,10,.6)}
+.finfo h3{font-family:var(--k-head);font-weight:500;font-size:34px;margin:14px 0 6px;color:var(--k-fg)}
+.finfo p{margin:0 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.soon{padding:22px 24px;border-radius:22px;border:1px solid rgba(211,195,156,.7);background:rgba(255,250,242,.7)}
+.soon ul{list-style:none;margin:8px 0 0;padding:0}
+.soon li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid rgba(211,195,156,.5)}
+.soon li b{display:block}.soon li div span{display:block;font-size:15px;opacity:.8}
+.soon .chip{white-space:nowrap}
+.bgrid{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.bshot{flex:0 0 min(70%,240px);margin:0;scroll-snap-align:start}
+@media(min-width:1100px){.bshot{flex:1 1 0}}
+.bshot video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#241c14}
+.bshot figcaption{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:10px}
+.folders{display:grid;grid-template-columns:1fr;gap:14px;margin-top:18px}
+@media(min-width:760px){.folders{grid-template-columns:repeat(3,1fr)}}
+.fcard{display:block;padding:22px 24px;border-radius:22px;border:1px solid rgba(211,195,156,.7);background:rgba(255,250,242,.8);text-decoration:none;color:var(--k-fg)}
+.fcard b{display:block;font-family:var(--k-head);font-weight:500;font-size:30px}.fcard span{display:block;margin:4px 0 12px}.fcard em{font-style:normal;text-decoration:underline}
+.allf{margin-top:18px}
+#lbd{color:inherit;margin-right:14px;text-decoration:underline;padding:10px 0;display:inline-block}
+#lbd[hidden]{display:none}
+#top .k-lead{margin-top:22px;max-width:46ch}
