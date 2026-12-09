@@ -1,0 +1,153 @@
+/* Design OS kit PARTS (job 3036, Brandon 9 Dec 2026): the reusable pieces every page, every worker uses.
+   Brand-neutral: only uses the --k-* tokens, so Orbit, Aurian Haus, BKH and JPH each keep their own look.
+   Load AFTER kit.css:  <link rel="stylesheet" href="parts.css"> <script src="parts.js" defer></script>
+   Proved by tools/visual_accept.py (real browser, 320/375/390/768/1024/1440). Rules: PATTERNS.md section PARTS. */
+
+/* 1. EQUAL CARDS: same width per column, same height per row, insides line up (title row, body, button row) */
+.k-eq{display:grid;gap:clamp(12px,2vw,20px);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:stretch;min-width:0}
+.k-eq.k-eq-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.k-eq.k-eq-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k-eq.k-eq-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:820px){.k-eq.k-eq-3,.k-eq.k-eq-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.k-eq.k-eq-2,.k-eq.k-eq-3,.k-eq.k-eq-4{grid-template-columns:minmax(0,1fr)}}
+.k-eq.k-eq-tight{grid-template-columns:repeat(2,minmax(0,1fr))}   /* always two across, even on a phone (small tiles) */
+.k-eqc{display:flex;flex-direction:column;min-width:0;height:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.k-eqc>.k-eqc-body{flex:1 1 auto;min-width:0}
+.k-eqc>.k-eqc-foot{margin-top:auto;padding-top:12px}            /* buttons always sit on the same line */
+
+/* 2. SAME PICTURE SHAPES: one frame, one ratio, the picture fills it (never stretched) */
+.k-media{position:relative;display:block;width:100%;aspect-ratio:var(--ar,4/3);overflow:hidden;border-radius:var(--k-r2,16px);background:var(--k-e4,#222);isolation:isolate}
+.k-media>img,.k-media>video,.k-media>picture,.k-media>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.k-ar-169{--ar:16/9}.k-ar-43{--ar:4/3}.k-ar-34{--ar:3/4}.k-ar-45{--ar:4/5}.k-ar-11{--ar:1/1}.k-ar-916{--ar:9/16}
+/* a vertical film in a row of landscape cards: cap its height so the row does not balloon */
+.k-media.k-ar-916{max-height:min(72vh,560px);width:auto;max-width:100%;margin-inline:auto}
+.k-media .k-cap{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);padding:4px 10px;border-radius:999px;font-size:16px;line-height:1.3;
+  background:rgba(10,10,10,.62);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+/* 3. VIDEO PLAY BUTTON: dead centre of the frame at every size, 56px or more to tap, one icon, no text */
+.k-play{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;min-width:56px;min-height:56px;padding:0;margin:0;border:0;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(14,14,16,.58);box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 10px 30px -8px rgba(0,0,0,.55);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform var(--k-t,230ms) var(--k-ease,ease),background var(--k-t,230ms)}
+.k-play::before{content:"";width:0;height:0;margin-left:5px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent currentColor}
+.k-play:hover{transform:translate(-50%,-50%) scale(1.06)}.k-play:active{transform:translate(-50%,-50%) scale(.96)}
+.k-play:focus-visible{outline:3px solid var(--k-accent,#C9A66B);outline-offset:3px}
+.k-media.k-playing .k-play{opacity:0;pointer-events:none}
+
+/* 4. CAROUSEL: native swipe (scroll-snap), arrows on desktop, dots, never wider than the screen */
+.k-car{position:relative;min-width:0;max-width:100%}
+.k-car-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(84%,22rem);gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none;padding:2px var(--k-gut,16px) 6px;scroll-padding-inline:var(--k-gut,16px);align-items:stretch}
+.k-car-track::-webkit-scrollbar{display:none}
+.k-car-track>*{scroll-snap-align:center;min-width:0}
+.k-car.k-car-1 .k-car-track{grid-auto-columns:100%}                 /* one slide at a time */
+@media(min-width:900px){.k-car-track{grid-auto-columns:calc((100% - 28px)/3)}.k-car.k-car-1 .k-car-track{grid-auto-columns:100%}.k-car.k-car-2 .k-car-track{grid-auto-columns:calc((100% - 14px)/2)}}
+.k-car-dots{display:flex;justify-content:center;gap:0;margin-top:4px;min-height:28px;align-items:center}
+.k-car-dots button{box-sizing:content-box;width:10px;height:10px;min-width:0;min-height:0;padding:0;border:9px solid transparent;border-radius:50%;background:var(--k-line2,#999);background-clip:padding-box;opacity:.7;cursor:pointer}   /* 28px tap area, no overflow */
+.k-car-dots button[aria-current="true"]{background-color:var(--k-accent,#C9A66B);opacity:1;width:22px;border-radius:14px}
+.k-car-btn{position:absolute;top:calc(50% - 28px);z-index:4;width:48px;height:48px;border-radius:50%;border:0;display:none;place-items:center;cursor:pointer;
+  background:var(--k-glass,rgba(255,255,255,.7));color:var(--k-fg,#111);box-shadow:var(--k-shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:22px;line-height:1}
+.k-car-btn[data-dir="-1"]{left:6px}.k-car-btn[data-dir="1"]{right:6px}
+@media(hover:hover) and (pointer:fine){.k-car-btn{display:grid}.k-car-btn[disabled]{opacity:.3;cursor:default}}
+
+/* 5. ONE ACCORDION: one line open at a time. Panel is hidden with [hidden]; the height eases open */
+.k-acc{min-width:0}
+.k-acc-q{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;padding:8px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.k-acc-q::after{content:"+";flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--k-line2,#999);font-size:18px;line-height:1;transition:transform var(--k-t,230ms)}
+.k-acc-q[aria-expanded="true"]::after{content:"\2212";background:var(--k-accent,#C9A66B);border-color:var(--k-accent,#C9A66B);color:var(--k-on-accent,#111)}
+.k-acc-a{margin:0;padding:2px 0 10px;color:var(--k-muted,#555);font-size:16px;line-height:1.45;overflow:hidden}
+.k-acc-a[hidden]{display:none}
+
+/* 6. NO JUMPING: reserve space before anything loads, keep the scrollbar from shifting the page */
+html{scrollbar-gutter:stable}
+img,video{max-width:100%}
+:where(img[width][height]){height:auto}
+.k-stack>*+*{margin-top:var(--k-gap,16px)}
+.k-clip-text{overflow:hidden;display:-webkit-box;-webkit-line-clamp:var(--lines,3);-webkit-box-orient:vertical}   /* only where cutting a long line is intended */
+
+/* 7. LIGHT, FAST MOTION: depth and glass are fine; nothing slower than 400ms except entrances, nothing heavy */
+.k-lift{transition:transform var(--k-t,230ms) var(--k-ease,ease),box-shadow var(--k-t,230ms)}
+@media(hover:hover){.k-lift:hover{transform:translateY(-3px);box-shadow:var(--k-shadow)}}
+@media(prefers-reduced-motion:reduce){.k-lift,.k-play{transition:none}.k-car-track{scroll-behavior:auto}}
+
+/* ======================================================================================================
+   PARTS v2 (job 3197, Brandon 9 Dec 11:08pm): the ONE component library. Every page inherits these.
+   Rule above all: NO FAKE CONTROLS. A play button plays a real video or it is not there (honest still).
+   Brand-neutral: only --k-* tokens, so aurian / bkh / jph / orbit each keep their own look.
+   ====================================================================================================== */
+
+/* 8. ICONS: one sprite (injected by parts.js), one size. Use <svg class="k-icon"><use href="#i-calendar"/></svg>. Never emoji as an icon on a client page. */
+.k-icon{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.k-icon.k-fill{fill:currentColor;stroke:none}
+.k-ico-badge{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--k-accent,#C9A66B);color:var(--k-on-accent,#1A1A1A);margin-bottom:12px}
+.k-ico-badge .k-icon{width:22px;height:22px}
+
+/* 9. HONEST LABELS: anything made as a concept says so on the picture itself */
+.k-tag{position:absolute;z-index:2;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font:600 13px/1.2 var(--k-sans,inherit);letter-spacing:.04em;text-transform:uppercase;
+  background:rgba(10,10,10,.62);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.k-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--k-accent,#C9A66B)}
+.k-tag.k-tag-r{left:auto;right:10px}
+.k-still-note{position:absolute;z-index:2;left:10px;right:10px;bottom:10px;display:none;padding:6px 12px;border-radius:12px;font:500 14px/1.35 var(--k-sans,inherit);background:rgba(10,10,10,.66);color:#fff;text-align:center}
+.k-media.k-still .k-still-note{display:block}
+.k-media.k-still .k-play{display:none}
+
+/* 10. REAL DEVICE MOCKUP: put .k-device on a .k-phone. Dynamic island, side keys, glass shine. A live screen = <video data-k-live>; else an <img> (honest still). */
+.k-phone.k-device{border:0;background:#0d0d0e;padding:calc(var(--pw)*.034);border-radius:calc(var(--pw)*.19);
+  box-shadow:0 0 0 1.5px #3a3a3d inset,0 0 0 calc(var(--pw)*.012) #1c1c1e,0 40px 60px -28px rgba(40,25,5,.55),0 14px 26px -12px rgba(40,25,5,.4)}
+.k-phone.k-device>img,.k-phone.k-device>video{border-radius:calc(var(--pw)*.155);display:block;width:100%;height:100%;object-fit:cover;background:#1a1816}
+.k-phone.k-device::before{content:"";position:absolute;z-index:5;left:50%;top:calc(var(--pw)*.062);width:calc(var(--pw)*.3);height:calc(var(--pw)*.088);transform:translateX(-50%);border-radius:99px;background:#050505}
+.k-phone.k-device::after{inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.2),transparent 34%,transparent 70%,rgba(255,255,255,.06))}
+.k-phone.k-device .k-key{position:absolute;z-index:6;width:calc(var(--pw)*.014);border-radius:2px;background:#2b2b2e;right:calc(var(--pw)*-.014);top:26%;height:11%}
+.k-phone.k-device .k-key.l{right:auto;left:calc(var(--pw)*-.014);top:20%;height:6%}
+.k-phone.k-device .k-tag{left:50%;transform:translateX(-50%);top:auto;bottom:calc(var(--pw)*.07);font-size:11px;padding:4px 9px;white-space:nowrap}
+
+/* 11. LAPTOP / SCREEN MOCKUP: .k-screen > .k-screen-lid (the picture or video) + .k-screen-base */
+.k-screen{position:relative;width:100%;max-width:880px;margin-inline:auto}
+.k-screen-lid{position:relative;aspect-ratio:16/10;border-radius:18px 18px 6px 6px;background:#0d0d0e;padding:clamp(8px,1.6vw,16px) clamp(8px,1.6vw,16px) clamp(10px,1.8vw,18px);
+  box-shadow:0 0 0 1.5px #3a3a3d inset,0 40px 60px -30px rgba(40,25,5,.5)}
+.k-screen-lid .k-media{height:100%;aspect-ratio:auto;border-radius:6px}
+.k-screen-base{height:clamp(10px,1.6vw,16px);margin:0 -4%;border-radius:0 0 18px 18px;background:linear-gradient(#cfc7b6,#a59d8d);box-shadow:0 18px 24px -14px rgba(40,25,5,.5)}
+.k-screen-base::after{content:"";display:block;width:16%;height:50%;margin:0 auto;border-radius:0 0 8px 8px;background:rgba(0,0,0,.18)}
+
+/* 12. FULLSCREEN VIEWER: one <dialog class="k-view"> (made by parts.js) for every picture and film. Real controls, Esc, arrows, tap outside. */
+.k-view{border:0;padding:0;background:transparent;color:#fff;max-width:100vw;max-height:100dvh;width:100vw;height:100dvh;overflow:hidden}
+.k-view::backdrop{background:rgba(14,12,9,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.k-view-in{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;place-items:center;padding:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom))}
+.k-view-stage{display:grid;place-items:center;width:100%;height:100%;min-height:0}
+.k-view-stage img,.k-view-stage video{max-width:min(96vw,1400px);max-height:calc(100dvh - 150px);width:auto;height:auto;border-radius:14px;background:#000}
+.k-view-bar{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:12px;flex-wrap:wrap}
+.k-view-t{font:500 22px/1.2 var(--k-head,Georgia,serif);color:#fff;text-align:center;flex:1 1 100%}
+.k-view-note{flex:1 1 100%;text-align:center;font-size:15px;color:#e8dfcc;margin:0}
+.k-view button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,250,242,.94);color:#1A1A1A;cursor:pointer;padding:0;min-height:0;min-width:0}
+.k-view button[hidden]{display:none}
+.k-view button:focus-visible{outline:3px solid var(--k-accent,#C9A66B);outline-offset:3px}
+.k-view-x{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:3}
+.k-view-p,.k-view-n{position:absolute;top:50%;transform:translateY(-50%);z-index:3}
+.k-view-p{left:max(10px,env(safe-area-inset-left))}.k-view-n{right:max(10px,env(safe-area-inset-right))}
+[data-k-view]{cursor:zoom-in}
+.k-glyph{position:absolute;right:12px;top:12px;z-index:3;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,250,242,.94);color:#1A1A1A;pointer-events:none}
+.k-glyph .k-icon{width:18px;height:18px}
+.k-glyph.k-glyph-play{right:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;background:rgba(14,14,16,.58);color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset}
+.k-glyph.k-glyph-play .k-icon{width:26px;height:26px;margin-left:3px}
+
+/* 13. STATES: loading, error, empty, success. Same shape everywhere, never a blank hole. */
+.k-state{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid var(--k-line,#ddd);background:var(--k-e2,#fff);color:var(--k-fg,#111);font-size:16px;line-height:1.4}
+.k-state .k-icon{flex:none}
+.k-state.k-err{border-color:#A6352B;color:#7c2018}
+.k-state.k-ok{border-color:#2F7A4F;color:#1f5a38}
+.k-state.k-empty{justify-content:center;text-align:center;min-height:120px;color:var(--k-muted,#555);border-style:dashed}
+.k-state.k-busy::before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--k-line2,#bbb);border-top-color:var(--k-accent,#C9A66B);animation:k-spin .8s linear infinite}
+@keyframes k-spin{to{transform:rotate(360deg)}}
+.k-skel{border-radius:16px;background:linear-gradient(100deg,var(--k-e3,#eee) 30%,var(--k-e2,#f7f7f7) 50%,var(--k-e3,#eee) 70%);background-size:200% 100%;animation:k-shimmer 1.4s linear infinite}
+@keyframes k-shimmer{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.k-state.k-busy::before,.k-skel{animation:none}}
+
+/* 14. PICTURE CARD (gallery tile): same-size card, picture on top, title + one line below. A <button data-k-view> opens the viewer. */
+.k-tile{display:flex;flex-direction:column;width:100%;height:100%;border-radius:22px;overflow:hidden;background:var(--k-e2,#fff);border:1px solid var(--k-line,#ddd);box-shadow:var(--k-shadow);padding:0;text-align:left;font:inherit;color:inherit}
+.k-tile .k-media{border-radius:0;--ar:4/3}
+.k-tile .k-tx{padding:16px 18px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.k-tile .k-tx b{font:500 26px/1.1 var(--k-head,Georgia,serif);color:var(--k-fg,#111)}
+.k-tile .k-tx span{font-size:16px;line-height:1.45;color:var(--k-muted,#555)}
+.k-tile.k-tall .k-media{--ar:9/16;max-height:none;width:100%}
+.k-tile.k-phone-tile{background:#E8DCC6}
+.k-tile.k-phone-tile .k-media{--ar:4/3;background:transparent;display:grid;place-items:center}
+.k-tile.k-phone-tile .k-media>video,.k-tile.k-phone-tile .k-media>img{position:relative;inset:auto;width:auto;height:88%;aspect-ratio:9/16;border-radius:12px;box-shadow:0 14px 26px -14px rgba(40,25,5,.55)}

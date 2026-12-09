@@ -3,7 +3,6 @@
 .k-wrap.wide{max-width:min(1360px,100%);padding-left:clamp(18px,3.2vw,56px);padding-right:clamp(18px,3.2vw,56px)}
 .top{gap:18px}
 .top .ah-nav{margin-left:auto}
-@media(max-width:760px){.top .ah-nav{display:none}}
 .k-hero{display:grid;grid-template-columns:1fr;gap:28px;padding-top:32px;align-items:center}
 @media(min-width:900px){.k-hero{grid-template-columns:1fr 1fr}}
 .k-sec{padding-top:72px}.k-sec.tight{padding-top:40px}
@@ -112,3 +111,36 @@ dialog#lb::backdrop{background:rgba(20,17,13,.78);-webkit-backdrop-filter:blur(6
 .gi.shot figcaption b{display:block;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--k-accent-text);margin-bottom:2px}
 .chip.polish{background:#F3E6F4;color:#5A2A63;border-color:#D8BCDD}
 .chip.yours{background:#E4F1E8;color:#1F5B3A;border-color:#B7D8C2}
+
+/* v3 (job 3385): long lists become swipe rows, so there is no half-empty last row and the phone page is short */
+.k-car .k-car-track{padding:10px 4px 14px;scroll-padding-inline:4px;gap:14px}
+.k-car-cards .k-car-track{grid-auto-columns:min(84%,22rem);align-items:stretch}
+.k-car-shots .k-car-track,.k-car-photos .k-car-track{grid-auto-columns:min(46%,11.5rem)}
+.k-car-cards .dcard{height:100%}
+.k-car.long .k-car-dots{display:none}
+.k-car-shots .gi,.k-car-photos .gi{height:100%}
+@media(min-width:600px){.k-car-cards .k-car-track{grid-auto-columns:calc((100% - 14px)/2)}.k-car-shots .k-car-track,.k-car-photos .k-car-track{grid-auto-columns:calc((100% - 42px)/4)}}
+@media(min-width:900px){.k-car-cards .k-car-track{grid-auto-columns:calc((100% - 28px)/3)}.k-car-shots .k-car-track,.k-car-photos .k-car-track{grid-auto-columns:calc((100% - 56px)/5)}}
+@media(min-width:1200px){.k-car-cards .k-car-track{grid-auto-columns:calc((100% - 42px)/4)}.k-car-shots .k-car-track,.k-car-photos .k-car-track{grid-auto-columns:calc((100% - 70px)/6)}}
+.grp{font-family:var(--k-head);font-weight:500;font-size:28px;line-height:1.15;margin:34px 0 0}
+.grp span{color:var(--k-muted);font-size:20px}
+.swipe{margin:6px 0 10px;font-size:16px;color:var(--k-muted)}
+/* tablet: hero beside the phones, no empty right half; menu only when it fits on one line */
+@media(min-width:700px){.k-hero{grid-template-columns:1fr 1fr}}
+@media(max-width:899px){.top .ah-nav{display:none}}
+.shead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.shead>div:first-child{flex:1 1 420px;min-width:0}
+.shead .fio-cta{margin:0 0 6px}
+details.fold{border-radius:22px;background:var(--k-e2);border:1px solid var(--k-line);box-shadow:var(--k-shadow);padding:0 24px}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;min-height:64px;padding:18px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold .k-h2{margin:0;font-size:28px}
+details.fold .tap{margin-left:auto;font-weight:600;font-size:16px;color:var(--k-accent-text)}
+details.fold[open] .tap{display:none}
+details.fold .steps{margin:0 0 24px}
+@media(min-width:1200px){.k-sec{padding-top:60px}}
+@media(max-width:560px){.tline li{padding:14px 18px}.tline li b{font-size:28px}.tiles .tile{padding:16px 18px}}
+.shead .sub{max-width:none}
+.shead>div:first-child{flex:1 1 560px}
+.shead .fio-cta{align-self:flex-end}
+@media(max-width:560px){.k-sec{padding-top:40px}.k-sec.tight{padding-top:20px}.grp{margin-top:22px}.packlist li{padding:14px 16px}.legend{display:none}footer{padding:56px 0 36px}}
