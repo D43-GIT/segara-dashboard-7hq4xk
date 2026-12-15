@@ -183,8 +183,21 @@
         if (target.dataset.sealedPoster) poster(target, target.dataset.sealedPoster);
         if (target.dataset.sealed) {
           smallURL(target.dataset.sealed).then(url => {
-            if (target.isConnected) target.src = url;
-          }).catch(() => {});
+            if (target.isConnected) {
+              // The observer has already waited until this tile is near the screen.
+              if (target instanceof HTMLImageElement) target.loading = "eager";
+              target.src = url;
+            }
+          }).catch(() => {
+            // A one-off fetch/decrypt failure must not leave a visible photo blank forever.
+            const retries = Number(target.dataset.hydrationRetries || 0);
+            if (target.isConnected && retries < 2) {
+              target.dataset.hydrationRetries = String(retries + 1);
+              setTimeout(() => {
+                if (target.isConnected) hydrated.observe(target);
+              }, 150 * (2 ** retries));
+            }
+          });
         }
       }
     }, {rootMargin: "240px 0px"});
